@@ -1,0 +1,4 @@
+# Core application and tests use only the Python standard library (Python >= 3.9, with Tkinter).
+# Optional / for experiments and exports:
+matplotlib>=3.7     # figures (experiments only)
+Pillow>=10.0        # "Board PNG" export in the GUI
