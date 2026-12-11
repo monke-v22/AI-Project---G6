@@ -56,11 +56,19 @@ def generate_turns(board, p, width, ordering=True, stones=2):
        (best first) which makes alpha-beta cut-offs much more likely.
     """
     cands = board.candidates()
-    empties = board.winning_cells(p) if board.hot[p] else []
+    empties = []
+    if board.hot[p]:
+        if stones == 1:
+            # One stone wins only in a window that already holds five; a window
+            # with four needs two stones, so it must not cut the search short.
+            for w in board.hot[p]:
+                free = [c for c in board.windows[w] if board.cells[c] == 0]
+                if len(free) == 1:
+                    return [(free[0],)]
+        else:
+            empties = board.winning_cells(p)
     if empties:
-        if stones == 1 or len(empties) == 1:
-            if stones == 1:
-                return [(empties[0],)]
+        if len(empties) == 1:
             others = [c for c in cands if c != empties[0]]
             if others:
                 return [(empties[0], max(others, key=lambda c: board.attack(c, p)))]

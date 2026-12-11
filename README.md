@@ -12,7 +12,7 @@ python main.py
 ```
 See `UserManual.pdf` for every GUI feature (board size, mode, algorithm, depth, width, heuristic, hint, undo, compare tab, export).
 
-## Run the tests (17 unit tests)
+## Run the tests (19 unit tests)
 ```
 cd src
 python -m unittest discover -s tests

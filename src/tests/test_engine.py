@@ -199,6 +199,16 @@ class TestSearch(unittest.TestCase):
         Searcher("alphabeta", 3, 7).best_turn(g.board, g.to_move)
         self.assertEqual(before, (list(g.board.cells), list(g.board.score)))
 
+    def test_single_stone_blocks_instead_of_extending_four(self):
+        n = 13
+        b = Board(n)
+        for i in range(4):
+            b.place(6 * n + 3 + i, BLACK)        # black four: not a win with one stone
+        for c in range(5):
+            b.place(c, WHITE)                    # white five: wins at cell 5 unless blocked
+        res = Searcher("alphabeta", 2, 8).best_turn(b, BLACK, stones=1)
+        self.assertEqual(res.turn, (5,))
+
     def test_timeout_leaves_board_unchanged(self):
         g = random_position(19, 6, 4)
         before = (list(g.board.cells), list(g.board.score), set(g.board.cand))
