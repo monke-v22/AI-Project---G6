@@ -195,13 +195,15 @@ class Searcher:
         rows = []
         for i, turn in enumerate(turns):
             won, placed = self._apply(board, turn, player)
-            if won:
-                val = WIN
-            elif self.algorithm == "minimax":
-                val = self._minimax(board, 3 - player, depth - 1, 1)
-            else:
-                val = self._alphabeta(board, 3 - player, depth - 1, 1, alpha, beta)
-            self._undo(board, turn, player, placed)
+            try:
+                if won:
+                    val = WIN
+                elif self.algorithm == "minimax":
+                    val = self._minimax(board, 3 - player, depth - 1, 1)
+                else:
+                    val = self._alphabeta(board, 3 - player, depth - 1, 1, alpha, beta)
+            finally:                          # also undo when SearchTimeout is raised
+                self._undo(board, turn, player, placed)
             rows.append((turn, val))
             if val > best_val:
                 best_val, best_turn = val, turn
@@ -225,11 +227,13 @@ class Searcher:
         best = -INF if maximizing else INF
         for turn in turns:
             won, placed = self._apply(board, turn, to_move)
-            if won:
-                val = (WIN - ply) if maximizing else -(WIN - ply)
-            else:
-                val = self._minimax(board, 3 - to_move, depth - 1, ply + 1)
-            self._undo(board, turn, to_move, placed)
+            try:
+                if won:
+                    val = (WIN - ply) if maximizing else -(WIN - ply)
+                else:
+                    val = self._minimax(board, 3 - to_move, depth - 1, ply + 1)
+            finally:                          # also undo when SearchTimeout is raised
+                self._undo(board, turn, to_move, placed)
             if maximizing:
                 if val > best:
                     best = val
@@ -251,11 +255,13 @@ class Searcher:
         best = -INF if maximizing else INF
         for turn in turns:
             won, placed = self._apply(board, turn, to_move)
-            if won:
-                val = (WIN - ply) if maximizing else -(WIN - ply)
-            else:
-                val = self._alphabeta(board, 3 - to_move, depth - 1, ply + 1, alpha, beta)
-            self._undo(board, turn, to_move, placed)
+            try:
+                if won:
+                    val = (WIN - ply) if maximizing else -(WIN - ply)
+                else:
+                    val = self._alphabeta(board, 3 - to_move, depth - 1, ply + 1, alpha, beta)
+            finally:                          # also undo when SearchTimeout is raised
+                self._undo(board, turn, to_move, placed)
             if maximizing:
                 if val > best:
                     best = val

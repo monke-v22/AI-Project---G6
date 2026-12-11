@@ -199,6 +199,13 @@ class TestSearch(unittest.TestCase):
         Searcher("alphabeta", 3, 7).best_turn(g.board, g.to_move)
         self.assertEqual(before, (list(g.board.cells), list(g.board.score)))
 
+    def test_timeout_leaves_board_unchanged(self):
+        g = random_position(19, 6, 4)
+        before = (list(g.board.cells), list(g.board.score), set(g.board.cand))
+        res = Searcher("alphabeta", 6, 14, time_limit=1e-6).best_turn(g.board, g.to_move)
+        self.assertEqual(before, (list(g.board.cells), list(g.board.score), set(g.board.cand)))
+        self.assertTrue(all(g.board.cells[c] == 0 for c in res.turn))
+
     def test_first_move_is_centre(self):
         b = Board(9)
         res = Searcher("alphabeta", 2, 6).best_turn(b, BLACK, stones=1)
