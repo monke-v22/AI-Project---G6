@@ -1,0 +1,14 @@
+{
+ "alphabeta d5": {
+  "nodes": 26778,
+  "seconds": 0.718476590000023
+ },
+ "alphabeta d6": {
+  "nodes": 85689,
+  "seconds": 4.553396038000017
+ },
+ "minimax d4": {
+  "nodes": 541521,
+  "seconds": 10.830478839000023
+ }
+}

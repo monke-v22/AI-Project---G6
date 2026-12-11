@@ -1,0 +1,32 @@
+[
+ {
+  "opening": 0,
+  "identical": true,
+  "stones": 125
+ },
+ {
+  "opening": 1,
+  "identical": true,
+  "stones": 125
+ },
+ {
+  "opening": 2,
+  "identical": true,
+  "stones": 27
+ },
+ {
+  "opening": 3,
+  "identical": true,
+  "stones": 125
+ },
+ {
+  "opening": 4,
+  "identical": true,
+  "stones": 125
+ },
+ {
+  "opening": 5,
+  "identical": true,
+  "stones": 47
+ }
+]

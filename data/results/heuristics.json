@@ -1,0 +1,17 @@
+{
+ "balanced vs linear": {
+  "a_wins": 20,
+  "b_wins": 0,
+  "draws": 0
+ },
+ "balanced vs aggressive": {
+  "a_wins": 2,
+  "b_wins": 0,
+  "draws": 18
+ },
+ "linear vs aggressive": {
+  "a_wins": 0,
+  "b_wins": 20,
+  "draws": 0
+ }
+}
