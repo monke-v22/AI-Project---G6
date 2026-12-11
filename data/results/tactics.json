@@ -1,0 +1,34 @@
+{
+ "win|random": {
+  "ok": 0,
+  "total": 30
+ },
+ "win|greedy(d1)": {
+  "ok": 30,
+  "total": 30
+ },
+ "win|alphabeta d2": {
+  "ok": 30,
+  "total": 30
+ },
+ "win|alphabeta d3": {
+  "ok": 30,
+  "total": 30
+ },
+ "block|random": {
+  "ok": 0,
+  "total": 28
+ },
+ "block|greedy(d1)": {
+  "ok": 28,
+  "total": 28
+ },
+ "block|alphabeta d2": {
+  "ok": 28,
+  "total": 28
+ },
+ "block|alphabeta d3": {
+  "ok": 28,
+  "total": 28
+ }
+}
